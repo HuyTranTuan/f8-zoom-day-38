@@ -1,0 +1,22 @@
+.container{
+    border-radius: 10px;
+    padding: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: visibility, opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+
+    &.active{
+        opacity: 1;
+        visibility: visible;
+    }
+
+    & .more{
+        text-decoration: none;
+        color: black;
+        &:hover{
+            color: royalblue;
+        }
+    }
+}

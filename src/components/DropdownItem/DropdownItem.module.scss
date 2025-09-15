@@ -1,0 +1,48 @@
+.container{
+    & a{
+        padding: 10px;
+        text-decoration: none;
+        color: #2c2c2c;
+        display: flex;
+        gap: 10px;
+        border-radius: 10px;
+
+        &:hover{
+            background-color: orangered;
+        }
+
+        & .img-container{
+            width: 60px;
+            aspect-ratio: 3/2;
+            border-radius: 10px;
+            overflow: hidden;
+
+            & img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+        }
+
+        & .content{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            & .title{
+                font-size: 18px;
+                font-weight: bold;
+                -webkit-line-clamp: 1;
+                height: 20px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            & .description{
+                margin-top: 10px;
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+.scrollBtn {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #a5a5a5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    border: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility, opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+
+    &.active {
+        visibility: visible;
+        opacity: 1;
+    }
+}

@@ -1,0 +1,18 @@
+.container{
+    position: relative;
+    & h1{
+        font-size: 30px;
+        font-weight: bold;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    & p, & ul{
+        margin-top: 20px;
+    }
+
+    & li{
+        margin-left: 20px;
+        margin-top: 10px;
+    }
+}

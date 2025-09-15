@@ -1,0 +1,23 @@
+.container{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid black;
+
+    & .functions{
+        display: flex;
+        gap: 15px;
+    }
+
+    & .searchform{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    & .logo{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
