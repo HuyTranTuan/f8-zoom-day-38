@@ -14,24 +14,21 @@ function FocusDemo() {
         setInputValueSecond(param)
     }
     function focusFirst() {
-        inputRefFirst.current.focus()
-        console.log(countRef);
+        inputRefFirst.current.focus();
     }
     function focusSecond() {
-        inputRefSecond.current.focus()
-        console.log(countRef);
+        inputRefSecond.current.focus();
     }
     function clearBoth() {
         handleInputChangeFirst("");
         handleInputChangeSecond("");
-        console.log(countRef);
     }
     function getValues() {
         inputRefFirst.current.getValue();
         inputRefSecond.current.getValue();
-        console.log(countRef);
     }
     countRef.current += 1;
+    console.log(countRef);
 
     return (
         <>

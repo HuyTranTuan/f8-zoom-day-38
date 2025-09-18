@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faNewspaper, faIdBadge, faScroll, faJetFighterUp, faArrowsToEye, faEarthAmericas, faDatabase } from "@fortawesome/free-solid-svg-icons";
+import { faNewspaper, faIdBadge, faScroll, faJetFighterUp, faArrowsToEye, faEarthAmericas, faDatabase, faLink } from "@fortawesome/free-solid-svg-icons";
 import styles from "./Sidebar.module.scss";
 
 export default function Sidebar() {
@@ -12,6 +12,7 @@ export default function Sidebar() {
         { id: "5", name: "Focus Demo", path: "/focus-demo", icon: faArrowsToEye },
         { id: "6", name: "HOC Demo", path: "/hoc-demo", icon: faEarthAmericas },
         { id: "7", name: "Render Props", path: "/render-props-demo", icon: faDatabase },
+        { id: "8", name: "Custom Hooks", path: "/custom-hooks-demo", icon: faLink },
     ]
     return (
         <nav className={styles.container}>

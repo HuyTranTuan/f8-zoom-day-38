@@ -1,0 +1,30 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+
+    & .buttons{
+        display: flex;
+        gap: 20px;
+
+        & .btn{
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: azure;
+            font-size: 20px;
+            font-weight: bold;
+            
+            &:hover{
+                color: #424242;
+                background: lightgray;
+            }
+        }
+    }
+
+    & .item{
+        margin-top: 15px;
+        font-size: 18px;
+    }
+}

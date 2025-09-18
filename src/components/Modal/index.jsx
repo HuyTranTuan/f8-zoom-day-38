@@ -7,7 +7,6 @@ const Modal = forwardRef(({
     isOpen = false,
     children,
     onRequest,
-    onRequestClose,
     onAfterOpen,
     onAfterClose,
     closeTimeoutMS = 0,
@@ -45,9 +44,9 @@ const Modal = forwardRef(({
             }
         }
 
-        // const settime = setTimeout(() => {
-        //     onRequest(false);
-        // }, closeTimeoutMS);
+        const settime = setTimeout(() => {
+            onRequest(false);
+        }, closeTimeoutMS);
 
         document.addEventListener("keyup", (e) => handleEscClose(e));
         const htmlElement = document.documentElement;
@@ -56,7 +55,7 @@ const Modal = forwardRef(({
         document.body.classList.add(bodyOpenClassName);
         return () => {
             document.removeEventListener("keyup", (e) => handleEscClose(e));
-            // clearTimeout(settime);
+            clearTimeout(settime);
             htmlElement.classList.remove(htmlOpenClassName);
             document.body.classList.remove(bodyOpenClassName);
         }
@@ -90,7 +89,6 @@ Modal.prototypes = {
     isOpen: PropTypes.bool,
     children: PropTypes.node.isRequired,
     onRequest: PropTypes.func,
-    onRequestClose: PropTypes.func,
     onAfterOpen: PropTypes.func,
     onAfterClose: PropTypes.func,
     closeTimeoutMS: PropTypes.number,
