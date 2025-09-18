@@ -1,11 +1,12 @@
 import clsx from "clsx";
 import PropTypes from "prop-types";
-import { useEffect } from "react";
+import { useEffect, forwardRef, useImperativeHandle } from "react";
 import styles from "./Modal.module.scss";
 
-export default function Modal({
+const Modal = forwardRef(({
     isOpen = false,
     children,
+    onRequest,
     onRequestClose,
     onAfterOpen,
     onAfterClose,
@@ -15,53 +16,62 @@ export default function Modal({
     overlayClassName,
     className,
     bodyOpenClassName = "modal-open",
-    htmlOpenClassName = "modal-open",
-}) {
+    htmlOpenClassName = "modal-open"
+}, ref) => {
+
+    useImperativeHandle(ref, () => {
+        return {
+            open() {
+                onRequest(true);
+                onAfterOpen()
+            },
+            close() {
+                onRequest(false);
+                onAfterClose()
+            },
+            toggle() {
+                onRequest(!isOpen);
+            }
+        };
+    }, [onRequest, onAfterClose, onAfterOpen, isOpen]);
+
+
     useEffect(() => {
-        const handleCloseModal = () => {
-            onRequestClose();
-            onAfterClose()
-        }
         const handleEscClose = (e) => {
             if (shouldCloseOnEsc) {
                 if (e.code === "Escape") {
-                    handleCloseModal();
+                    onRequest(false);
                 }
             }
         }
 
-        document.addEventListener("keyup", (e) => handleEscClose(e));
-        const settime = setTimeout(() => {
-            handleCloseModal()
-        }, closeTimeoutMS);
+        // const settime = setTimeout(() => {
+        //     onRequest(false);
+        // }, closeTimeoutMS);
 
+        document.addEventListener("keyup", (e) => handleEscClose(e));
         const htmlElement = document.documentElement;
         htmlElement.classList.add(htmlOpenClassName);
 
         document.body.classList.add(bodyOpenClassName);
         return () => {
             document.removeEventListener("keyup", (e) => handleEscClose(e));
-            clearTimeout(settime);
+            // clearTimeout(settime);
             htmlElement.classList.remove(htmlOpenClassName);
             document.body.classList.remove(bodyOpenClassName);
         }
-    }, [onRequestClose, shouldCloseOnEsc, onAfterClose, onAfterOpen, closeTimeoutMS, htmlOpenClassName, bodyOpenClassName])
+    }, [onRequest, shouldCloseOnEsc, closeTimeoutMS, htmlOpenClassName, bodyOpenClassName, ref])
 
     if (!isOpen) return null;
-
-    onAfterOpen();
 
     const overlayClassNames = clsx(styles.overlay, overlayClassName);
     const modalClassNames = clsx(styles.modal, className);
     return (
-        <div className={clsx(modalClassNames)}>
+        <div className={clsx(modalClassNames)} ref={ref}>
             {/* Body */}
             <div className={styles.content}>
                 {/* CloseBtn */}
-                <button className={styles.closeBtn} onClick={() => {
-                    onRequestClose();
-                    onAfterClose();
-                }}>
+                <button className={styles.closeBtn} onClick={ref.current.close}>
                     &times;
                 </button>
 
@@ -69,27 +79,27 @@ export default function Modal({
             </div>
 
             {/* Overlay */}
-            <div className={clsx(overlayClassNames)} onClick={() => {
-                if (shouldCloseOnOverlayClick) {
-                    onRequestClose();
-                    onAfterClose();
-                }
-            }}></div>
+            <div className={clsx(overlayClassNames)} onClick={
+                shouldCloseOnOverlayClick ? ref.current.close : console.log("No")
+            }></div>
         </div>
     )
-}
+})
 
 Modal.prototypes = {
     isOpen: PropTypes.bool,
     children: PropTypes.node.isRequired,
+    onRequest: PropTypes.func,
     onRequestClose: PropTypes.func,
     onAfterOpen: PropTypes.func,
     onAfterClose: PropTypes.func,
     closeTimeoutMS: PropTypes.number,
-    shouldCloseOnOverlayClick: PropTypes.bool,
     shouldCloseOnEsc: PropTypes.bool,
-    overlayClassName: PropTypes.string,
+    shouldCloseOnOverlayClick: PropTypes.bool,
     className: PropTypes.string,
+    overlayClassName: PropTypes.string,
     bodyOpenClassName: PropTypes.string,
     htmlOpenClassName: PropTypes.string
 }
+
+export default Modal;

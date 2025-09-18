@@ -32,29 +32,39 @@ export default function UserMenu() {
 
     return (
         <div className={styles.container} ref={ref}>
-            <div className={styles.content} onClick={() => setIsOpen(!isOpen)}>
-                <div className={styles["img-container"]}>
-                    <img src={Img} alt="" />
-                </div>
-                <span className={styles.title}>
-                    {userInfo.name}
-                </span>
+            <div className={styles["img-container"]} onClick={() => setIsOpen(!isOpen)}>
+                <img src={Img} alt="" />
             </div>
             <DropdownModal
                 path="/notifications"
                 isOpen={isOpen}
                 className={styles.dropdown}
                 content={
-                    usermenu.map((usermenuItem) => {
-                        return (
-                            <DropdownItem
-                                img={Img}
-                                title={usermenuItem.title}
-                                key={usermenuItem.title}
-                                path={usermenuItem.path}
-                            />
-                        )
-                    })
+                    <>
+                        <div className={styles.content}>
+                            <div className={styles["img-content"]}>
+                                <img src={Img} alt="" />
+                            </div>
+                            <div className={styles.info}>
+                                <span className={styles.name}>
+                                    Huy Trần Tuấn
+                                </span>
+                                <span className={styles.email}>
+                                    @trantuanhuy1
+                                </span>
+                            </div>
+                        </div>
+                        {usermenu.map((usermenuItem) => {
+                            return (
+                                <DropdownItem
+                                    img={Img}
+                                    title={usermenuItem.title}
+                                    key={usermenuItem.title}
+                                    path={usermenuItem.path}
+                                />
+                            )
+                        })}
+                    </>
                 }
             />
         </div>

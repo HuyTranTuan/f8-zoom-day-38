@@ -43,12 +43,6 @@ const courseList = [
         description: "Hoc VueJS",
         path: "/courses/vue-js"
     },
-    {
-        img: "../../../assets/images/f8-logo.png",
-        title: "NextJS",
-        description: "Hoc NextJS",
-        path: "/courses/next-js"
-    },
 ]
 const articleList = [
     {

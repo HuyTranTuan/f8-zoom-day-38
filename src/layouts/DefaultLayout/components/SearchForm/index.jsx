@@ -20,6 +20,9 @@ export default function SearchForm() {
         <div className={styles.container}>
             <form>
                 <div className={styles["form-group"]}>
+                    <label htmlFor="header-search" className={styles.icon}>
+                        <FontAwesomeIcon icon={faMagnifyingGlass} size="10px" />
+                    </label>
                     <input
                         type="text"
                         id="header-search"
@@ -29,9 +32,6 @@ export default function SearchForm() {
                         className={styles.input}
                         value={textInput}
                     />
-                    <label htmlFor="header-search" className={styles.icon}>
-                        <FontAwesomeIcon icon={faMagnifyingGlass} size="10px" />
-                    </label>
                 </div>
             </form>
             <DropdownModal
@@ -39,6 +39,10 @@ export default function SearchForm() {
                 isOpen={isOpen}
                 content={
                     <>
+                        <div className={styles["search-result"]}>
+                            <FontAwesomeIcon icon={faMagnifyingGlass} size="10px" />
+                            <span>Kết quả cho 'html'</span>
+                        </div>
                         <div className={styles.list}>
                             <div className={styles.title}>
                                 <span>KHÓA HỌC</span>

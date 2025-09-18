@@ -1,18 +1,23 @@
 .container{
     display: flex;
+    gap: 30px;
     justify-content: space-between;
-    padding: 10px;
-    border-bottom: 1px solid black;
+    padding: 0 28px;
+    height: 66px;
+    border-bottom: 1px solid #e8ebed;
+    background-color: #fff;
+    font-size: 14px;
 
     & .functions{
         display: flex;
-        gap: 15px;
+        gap: 20px;
     }
 
     & .searchform{
         display: flex;
         justify-content: center;
         align-items: center;
+        flex: 1;
     }
 
     & .logo{

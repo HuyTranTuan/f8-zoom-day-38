@@ -1,0 +1,23 @@
+.container{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+
+    & .btn{
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 20px;
+        color: #424242;
+        background: whitesmoke;
+        transition: background, color;
+        transition-duration: 0.3s;
+        transition-timing-function: ease;
+
+        &:hover{
+            background: lightgray;
+            color: black;
+        }
+    }
+}

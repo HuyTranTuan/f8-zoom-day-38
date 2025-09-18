@@ -9,7 +9,7 @@ export default function AppLogo() {
                 <div className={styles["img-container"]}>
                     <img src={Img} alt="" srcSet="" className={styles.img} />
                 </div>
-                <span className={styles.text}>Học Lập Trình Để Đi Làm</span>
+                <h1 className={styles.text}>Học Lập Trình Để Đi Làm</h1>
             </NavLink>
         </div>
     )

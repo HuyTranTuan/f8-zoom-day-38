@@ -8,13 +8,13 @@
         border-radius: 10px;
 
         &:hover{
-            background-color: orangered;
+            cursor: pointer;
         }
 
         & .img-container{
-            width: 60px;
-            aspect-ratio: 3/2;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             overflow: hidden;
 
             & img{
@@ -32,16 +32,11 @@
             align-items: center;
 
             & .title{
-                font-size: 18px;
-                font-weight: bold;
+                font-size: 14px;
                 -webkit-line-clamp: 1;
                 height: 20px;
                 overflow: hidden;
                 text-overflow: ellipsis;
-            }
-
-            & .description{
-                margin-top: 10px;
             }
         }
     }

@@ -7,8 +7,8 @@
         gap: 10px;
 
         & .img-container{
-            width: 50px;
-            aspect-ratio: 1;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
     
             & img{
@@ -20,7 +20,7 @@
         }
     
         & .text{
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
         }
     }

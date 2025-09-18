@@ -22,8 +22,7 @@ export default function DropdownItem({
                     <img src={img} alt="" />
                 </div>
                 <div className={styles.content}>
-                    <h2 className={styles.title}>{title}</h2>
-                    <span className={styles.description}>{description}</span>
+                    <span className={styles.title}>{title}</span>
                 </div>
             </NavLink>
         </div>

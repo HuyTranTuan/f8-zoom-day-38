@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 
 import styles from "./MyCourses.module.scss";
 import DropdownItem from "../../../../components/DropdownItem";
@@ -36,20 +37,25 @@ export default function MyCourses() {
             <h2 className={styles.title} onClick={() => setIsOpen(!isOpen)}>Khóa học của tôi</h2>
             <DropdownModal
                 isOpen={isOpen}
-                path="/my-courses"
                 className={styles.dropdown}
                 content={
-                    myCourseList.map((course) => {
-                        return (
-                            <DropdownItem
-                                img={Img}
-                                title={course.title}
-                                description={course.description}
-                                path={course.path}
-                                key={course.title}
-                            />
-                        )
-                    })
+                    <>
+                        <div className={styles.subtitle}>
+                            <span>Khóa học của tôi</span>
+                            <NavLink to="/my-courses" className={styles.more}>Xem thêm</NavLink>
+                        </div>
+                        {myCourseList.map((course) => {
+                            return (
+                                <DropdownItem
+                                    img={Img}
+                                    title={course.title}
+                                    description={course.description}
+                                    path={course.path}
+                                    key={course.title}
+                                />
+                            )
+                        })}
+                    </>
                 }
             />
         </div>
